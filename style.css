@@ -211,3 +211,10 @@ section.flora:not(.hero){padding-top:104px}
   .foto-lengkung{width:150px;height:200px;margin-bottom:12px}
   .sampul-isi{padding-bottom:70px}
 }
+
+/* ---------- ucapan live ---------- */
+.jebak{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+#statusUcapan{min-height:1.4em;margin:0;font-size:.78rem;color:#f3e9e4}
+#statusUcapan.galat{color:#f7b8b8}
+.tombol[disabled]{opacity:.6;cursor:wait;transform:none}
+#daftar li.kosong{background:none;text-align:center;font-size:.82rem;opacity:.8}
