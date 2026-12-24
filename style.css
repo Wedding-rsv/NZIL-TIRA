@@ -5,7 +5,7 @@
   --teks:#4a3a3f; --lebar:480px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:12px}
 body{font-family:'Poppins',system-ui,sans-serif;font-size:14px;line-height:1.7;font-weight:300;color:var(--teks);background:var(--krem2);text-align:center}
 body.kunci{overflow:hidden}
 img{display:block;max-width:100%}
@@ -14,7 +14,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pasir);outline-offset:3px}
 
 /* ---------- kolom utama (mirip layar HP, di desktop dipusatkan) ---------- */
-.wadah{max-width:var(--lebar);margin:0 auto;background:var(--krem);position:relative;overflow-x:clip;box-shadow:0 0 50px rgba(64,48,58,.18);padding-bottom:90px}
+.wadah{max-width:var(--lebar);margin:0 auto;background:var(--krem);position:relative;overflow-x:hidden;overflow-x:clip;box-shadow:0 0 50px rgba(64,48,58,.18);padding-bottom:90px}
 section{position:relative;padding:70px 26px}
 section>*{position:relative;z-index:1}
 .krem{background:var(--krem)}
@@ -22,7 +22,7 @@ section>*{position:relative;z-index:1}
 /* ---------- tipografi ---------- */
 .nama{font-family:'Playfair Display',serif;font-weight:400;font-size:2.2rem;line-height:1.2;color:var(--kopi)}
 .skrip{font-family:'Allura',cursive;font-weight:400;line-height:1.2}
-.judul{font-size:2.6rem;color:var(--kopi);margin-bottom:14px}
+.judul{font-size:clamp(2rem,9.5vw,2.6rem);color:var(--kopi);margin-bottom:14px}
 .judul.emas{color:var(--pasir)}
 .kecil{font-size:.8rem}
 .putih{color:#f3e9e4}
@@ -40,7 +40,7 @@ p+p{margin-top:12px}
 .flora::before,.flora::after{content:"";position:absolute;width:150px;height:150px;background:url(aset/pojok.svg) no-repeat center/contain;pointer-events:none;z-index:0}
 .flora::before{top:0;left:0}
 .flora::after{top:0;right:0;transform:scaleX(-1)}
-#beranda::before,#beranda::after{top:auto;bottom:70px;transform:scaleY(-1)}
+#beranda::before,#beranda::after{top:auto;bottom:110px;transform:scaleY(-1)}
 #beranda::after{transform:scale(-1,-1)}
 
 /* ---------- bagian cokelat melengkung ---------- */
@@ -61,18 +61,18 @@ p+p{margin-top:12px}
 #sampul.naik{transform:translate(-50%,-100%);visibility:hidden}
 #sampul::before,#sampul::after{top:auto;bottom:0;transform:scaleY(-1)}
 #sampul::after{transform:scale(-1,-1)}
-.sampul-isi{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px 80px}
-.sampul-isi .nama{font-size:2.4rem;margin:2px 0 14px}
+.sampul-isi{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 28px 90px;overflow-y:auto}
+.sampul-isi .nama{font-size:clamp(1.7rem,8vw,2.1rem);margin:2px 0 14px}
 .tamu{min-width:210px;margin-top:8px;padding:8px 22px;background:#fff;border-radius:10px;font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--kopi);box-shadow:0 4px 12px rgba(64,48,58,.12)}
 
 /* ---------- beranda ---------- */
-.hero{padding:0;min-height:100svh;display:flex;flex-direction:column}
-.hero-foto{height:min(58svh,520px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hero{padding:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero-foto{height:min(46vh,440px);height:min(46svh,440px);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
 .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:top}
-.hero-teks{margin-top:-30px;padding:0 26px;z-index:1}
-.hero-teks .nama{font-size:2.5rem}
+.hero-teks{margin-top:-30px;padding:0 26px 34px;z-index:1}
+.hero-teks .nama{font-size:clamp(1.9rem,9vw,2.4rem)}
 .tanggal{font-size:.9rem;margin-top:4px}
-.pita{margin-top:auto;position:relative;z-index:1;background:var(--kopi);padding:44px 20px 30px;border-radius:50% 50% 0 0/46px 46px 0 0;margin-top:34px}
+.pita{margin-top:auto;position:relative;z-index:1;background:var(--kopi);padding:44px 20px 104px;border-radius:50% 50% 0 0/46px 46px 0 0}
 .pita .skrip{font-size:2rem;color:var(--pasir)}
 
 /* ---------- mempelai ---------- */
@@ -150,7 +150,7 @@ textarea{resize:vertical}
 .lapis{position:fixed;inset:0;z-index:40;pointer-events:none}
 .lapis[hidden]{display:none}
 .lapis-dalam{position:relative;max-width:var(--lebar);height:100%;margin:0 auto}
-#menu{pointer-events:auto;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:rgba(255,255,255,.94);border-radius:999px;box-shadow:0 8px 24px rgba(64,48,58,.28);backdrop-filter:blur(8px)}
+#menu{pointer-events:auto;position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:4px;padding:6px;background:rgba(255,255,255,.97);border-radius:999px;box-shadow:0 8px 24px rgba(64,48,58,.28)}
 #menu a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--kopi);transition:background .2s,color .2s}
 #menu a.aktif{background:var(--kopi);color:#fff}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -161,15 +161,53 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @keyframes putar{to{transform:rotate(360deg)}}
 
 /* ---------- muncul perlahan saat di-scroll ---------- */
-.js .muncul{opacity:0;transition:opacity .9s ease}
-.js .muncul.tampil{opacity:1}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   #sampul{transition:none}
-  .js .muncul{opacity:1;transition:none}
+  .js .hero-teks>*{opacity:1}
+  .terbuka .hero-teks>*{animation:none}
   #musik.putar svg{animation:none}
 }
 
 /* ruang untuk daun di sudut atas */
 section.flora:not(.hero){padding-top:104px}
+
+/* ---------- nama bertumpuk (rapi untuk nama panjang) ---------- */
+.nama-tumpuk{display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.nama-tumpuk span{display:block}
+.nama-tumpuk small{font-family:'Poppins',sans-serif;font-size:.72rem;font-weight:400;letter-spacing:.14em;opacity:.8;margin-bottom:2px}
+.nama-tumpuk i{font-family:'Allura',cursive;font-style:normal;font-size:1.9rem;line-height:1.1;color:var(--pasir)}
+
+/* ---------- pengangkat hajat & turut mengundang ---------- */
+#mengundang{padding-top:10px}
+.label-bagian{font-family:'Allura',cursive;font-size:2.1rem;line-height:1.2;color:var(--kopi);margin:0 0 8px}
+.daftar-nama{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+.daftar-nama li{font-weight:400;color:var(--teks)}
+.daftar-nama small{display:block;font-size:.74rem;font-weight:300;opacity:.8}
+#mengundang .ornamen{margin:8px auto 14px}
+#penutup .kecil+.nama{margin:6px 0 10px}
+#penutup .nama-tumpuk i{font-size:1.7rem}
+
+/* ---------- animasi scroll: per elemen, hanya transform + opacity ---------- */
+.js [data-anim]{opacity:0;transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.js [data-anim=naik]{transform:translate3d(0,28px,0)}
+.js [data-anim=kiri]{transform:translate3d(-36px,0,0)}
+.js [data-anim=kanan]{transform:translate3d(36px,0,0)}
+.js [data-anim=zoom]{transform:scale(.92)}
+.js [data-anim].tampil{opacity:1;transform:none}
+
+/* beranda: nama muncul berurutan setelah sampul terangkat */
+.js .hero-teks>*{opacity:0}
+.terbuka .hero-teks>*{animation:masuk .9s cubic-bezier(.22,.61,.36,1) both}
+.terbuka .hero-teks>:nth-child(1){animation-delay:.55s}
+.terbuka .hero-teks>:nth-child(2){animation-delay:.7s}
+.terbuka .hero-teks>:nth-child(3){animation-delay:.85s}
+.terbuka .hero-teks>:nth-child(4){animation-delay:1s}
+@keyframes masuk{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
+
+/* layar pendek (HP kecil): sampul dirapatkan agar tombol tetap terlihat */
+@media (max-height:700px){
+  .foto-lengkung{width:150px;height:200px;margin-bottom:12px}
+  .sampul-isi{padding-bottom:70px}
+}
