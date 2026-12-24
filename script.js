@@ -1,9 +1,9 @@
 /* ===== UBAH DI SINI ===== */
 const ACARA = {
-  judul:  'Pernikahan Raka & Nadia',
-  mulai:  '2027-02-20T08:00:00+07:00',   // waktu mulai (hitung mundur & kalender)
-  selesai:'2027-02-20T14:00:00+07:00',
-  lokasi: 'Gedung Serbaguna Kenanga, Yogyakarta'
+  judul:  'Pernikahan Ahmad Pauzi & Tira Mutiara',
+  mulai:  '2027-01-23T10:00:00+07:00',   // waktu mulai (hitung mundur & kalender)
+  selesai:'2027-01-23T13:00:00+07:00',   // perkiraan selesai (hanya untuk kalender)
+  lokasi: 'Kp. Andihiang, Desa Baros, Kec. Warunggunung, Kab. Lebak, Banten'
 };
 /* ======================== */
 
@@ -35,6 +35,7 @@ const lagu = $('lagu'), tombolMusik = $('musik');
 $('buka').addEventListener('click', () => {
   $('sampul').classList.add('naik');
   document.body.classList.remove('kunci');
+  document.body.classList.add('terbuka');
   $('lapis').hidden = false;
   window.scrollTo(0, 0);
   lagu.play().then(() => tombolMusik.classList.add('putar')).catch(() => {});
@@ -70,7 +71,8 @@ $$('.salin').forEach(b => b.addEventListener('click', () => {
 
 /* galeri: klik foto untuk memperbesar */
 const lb = $('lightbox');
-$$('.galeri img').forEach(img => img.addEventListener('click', () => {
+$$('.galeri button').forEach(btn => btn.addEventListener('click', () => {
+  const img = btn.querySelector('img');
   lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt; lb.hidden = false;
 }));
 lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'tutupLb') lb.hidden = true; });
@@ -111,9 +113,36 @@ $('formUcapan').addEventListener('submit', e => {
 });
 tampil();
 
-/* muncul perlahan + menu aktif */
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('tampil'); io.unobserve(x.target); } }), { threshold: .12 });
-$$('.muncul').forEach(el => io.observe(el));
+/* animasi scroll: tiap elemen muncul sendiri saat masuk layar */
+const gerak = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (gerak) {
+  const efek = (pilih, nama) => $$(pilih).forEach(el => el.setAttribute('data-anim', nama));
+  efek('#salam > *, #mengundang > *, #hadiah > *:not(#isiHadiah), #penutup > *', 'naik');
+  efek('#penutup .foto-kartu, #cerita .foto-kartu', 'zoom');
+  efek('#mempelai .profil:first-of-type', 'kiri');
+  efek('#mempelai .profil:last-of-type', 'kanan');
+  efek('#mempelai .dan, #ayat .bingkai, .detik div, .galeri button', 'zoom');
+  efek('#cerita > .judul, #hitung > .judul, #acara > .judul, #galeri > .judul, #ucapan > .judul', 'naik');
+  efek('.alur li, .kartu-acara, #peta .peta, #peta .tombol', 'naik');
+  efek('#ucapan > .kecil, .hitungan, #formUcapan, #daftar', 'naik');
+
+  const selesai = el => { el.style.transitionDelay = ''; el.removeAttribute('data-anim'); };
+  const io = new IntersectionObserver(es => {
+    es.filter(x => x.isIntersecting)
+      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
+      .forEach((x, i) => {
+        const el = x.target;
+        el.style.transitionDelay = Math.min(i, 5) * 90 + 'ms';   // berurutan hanya jika muncul bersamaan
+        el.classList.add('tampil');
+        io.unobserve(el);
+        let sudah = false;
+        const beres = () => { if (!sudah) { sudah = true; selesai(el); } };
+        el.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') beres(); });
+        setTimeout(beres, 1800);                                  // cadangan
+      });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('[data-anim]').forEach(el => io.observe(el));
+}
 
 const tautan = $$('#menu a');
 const pantau = new IntersectionObserver(es => es.forEach(x => {
