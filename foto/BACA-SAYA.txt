@@ -1,0 +1,12 @@
+Taruh foto Anda di folder ini dengan nama berikut (format .jpg).
+Kalau file belum ada, template menampilkan kotak foto sementara.
+
+sampul.jpg   foto di halaman pembuka (portrait, ~800x1000)
+utama.jpg    foto besar di bagian atas (portrait/landscape, ~1000x1200)
+pria.jpg     foto mempelai pria (portrait)
+wanita.jpg   foto mempelai wanita (portrait)
+cerita.jpg   foto di bagian cerita (landscape)
+galeri1.jpg sampai galeri6.jpg   foto galeri
+penutup.jpg  foto di bagian penutup (portrait)
+
+Musik: taruh file lagu Anda bernama musik.mp3 di folder utama (sejajar index.html).
