@@ -5,6 +5,9 @@ const ACARA = {
   selesai:'2027-01-23T13:00:00+07:00',   // perkiraan selesai (hanya untuk kalender)
   lokasi: 'Kp. Andihiang, Desa Baros, Kec. Warunggunung, Kab. Lebak, Banten'
 };
+// Tempel URL Web App Google Apps Script (berakhiran /exec) di antara tanda kutip.
+// Selama masih kosong, ucapan hanya tersimpan di browser tamu itu sendiri.
+const URL_UCAPAN = 'https://script.google.com/macros/s/AKfycbxRabEVj65YFeVGJe3SQ7YjQRUpF7ioCa3VeJu26P0fBl64QKnjKXqbXgF-MMut_wIT/exec';
 /* ======================== */
 
 const $  = id => document.getElementById(id);
@@ -78,13 +81,13 @@ $$('.galeri button').forEach(btn => btn.addEventListener('click', () => {
 lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'tutupLb') lb.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
 
-/* ucapan (disimpan di browser tamu; lihat catatan di README untuk database bersama) */
-const KUNCI = 'ucapan-raka-nadia';
-let daftar;
-try { daftar = JSON.parse(localStorage.getItem(KUNCI)); } catch (e) {}
-if (!Array.isArray(daftar)) daftar = [{ nama: 'Reyna', pesan: 'Selamat menempuh hidup baru, semoga sakinah mawaddah warahmah.', hadir: true, waktu: Date.now() - 660000 }];
+/* ===== ucapan: live lewat Google Spreadsheet (Apps Script) ===== */
+const live = /^https:\/\/script\.google\.com\/.+\/exec$/.test(URL_UCAPAN);
+const KUNCI = 'ucapan-nzil-tira';
+let daftar = [], total = null, memuat = live, jejak = '';
 
 function lalu(t) {
+  if (!t) return '';
   const m = Math.floor((Date.now() - t) / 60000);
   if (m < 1) return 'baru saja';
   if (m < 60) return m + ' menit lalu';
@@ -93,6 +96,11 @@ function lalu(t) {
 }
 function tampil() {
   const ul = $('daftar'); ul.textContent = '';
+  if (!daftar.length) {
+    const li = document.createElement('li'); li.className = 'kosong';
+    li.textContent = memuat ? 'Memuat ucapan…' : 'Belum ada ucapan. Jadilah yang pertama mengirim doa.';
+    ul.append(li);
+  }
   daftar.forEach(u => {
     const li = document.createElement('li');
     const b = document.createElement('b'); b.textContent = u.nama;
@@ -101,17 +109,68 @@ function tampil() {
     const w = document.createElement('time'); w.textContent = lalu(u.waktu);
     li.append(b, st, p, w); ul.append(li);
   });
-  $('nHadir').textContent = daftar.filter(u => u.hadir).length;
-  $('nTidak').textContent = daftar.filter(u => !u.hadir).length;
+  $('nHadir').textContent = total ? total.hadir : daftar.filter(u => u.hadir).length;
+  $('nTidak').textContent = total ? total.tidak : daftar.filter(u => !u.hadir).length;
 }
-$('formUcapan').addEventListener('submit', e => {
+async function muatUcapan() {
+  try {
+    const r = await fetch(URL_UCAPAN + '?t=' + Date.now(), { cache: 'no-store' });
+    const d = await r.json();
+    if (d && d.ok) {
+      const sidik = JSON.stringify(d);
+      if (sidik !== jejak) {                      // tampilkan ulang hanya jika ada yang berubah
+        jejak = sidik; daftar = d.data; total = { hadir: d.hadir, tidak: d.tidak };
+        memuat = false; tampil();
+      }
+    }
+  } catch (e) { /* koneksi putus: pertahankan daftar yang sudah tampil */ }
+  if (memuat) { memuat = false; tampil(); }
+}
+function beriTahu(teks, galat) { const el = $('statusUcapan'); el.textContent = teks; el.classList.toggle('galat', !!galat); }
+
+$('formUcapan').addEventListener('submit', async e => {
   e.preventDefault();
-  daftar.unshift({ nama: $('nama').value.trim(), pesan: $('ucapanIsi').value.trim(), hadir: $('kehadiran').value === 'hadir', waktu: Date.now() });
-  try { localStorage.setItem(KUNCI, JSON.stringify(daftar)); } catch (e) {}
-  e.target.reset(); if (to) $('nama').value = to;
-  tampil();
+  const tombol = e.target.querySelector('button[type=submit]');
+  const terakhir = Number(localStorage.getItem(KUNCI + '-terakhir') || 0);
+  if (Date.now() - terakhir < 20000) return beriTahu('Mohon tunggu sebentar sebelum mengirim lagi.', true);
+
+  const item = { nama: $('nama').value.trim(), pesan: $('ucapanIsi').value.trim(), hadir: $('kehadiran').value === 'hadir', waktu: Date.now() };
+  if (!item.nama || !item.pesan) return beriTahu('Nama dan ucapan wajib diisi.', true);
+
+  tombol.disabled = true; beriTahu('Mengirim…');
+  try {
+    if (live) {
+      const r = await fetch(URL_UCAPAN, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // tanpa preflight CORS
+        body: JSON.stringify({ nama: item.nama, pesan: item.pesan, hadir: item.hadir ? 'hadir' : 'tidak', website: $('jebak').value })
+      });
+      const d = await r.json();
+      if (!d.ok) throw new Error(d.error || 'gagal');
+    } else {
+      const lama = JSON.parse(localStorage.getItem(KUNCI) || '[]');
+      lama.unshift(item); localStorage.setItem(KUNCI, JSON.stringify(lama));
+    }
+    daftar.unshift(item);
+    if (total) { item.hadir ? total.hadir++ : total.tidak++; }
+    try { localStorage.setItem(KUNCI + '-terakhir', String(Date.now())); } catch (x) {}
+    e.target.reset(); if (to) $('nama').value = to;
+    beriTahu('Terima kasih, ucapan Anda sudah terkirim.');
+    tampil();
+    if (live) setTimeout(muatUcapan, 1500);        // selaraskan dengan isi spreadsheet
+  } catch (err) {
+    beriTahu('Ucapan belum terkirim. Periksa koneksi lalu coba lagi.', true);
+  } finally { tombol.disabled = false; }
 });
-tampil();
+
+if (live) {
+  tampil(); muatUcapan();
+  setInterval(() => { if (document.visibilityState === 'visible') muatUcapan(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') muatUcapan(); });
+} else {
+  try { daftar = JSON.parse(localStorage.getItem(KUNCI) || '[]'); } catch (x) { daftar = []; }
+  tampil();
+}
 
 /* animasi scroll: tiap elemen muncul sendiri saat masuk layar */
 const gerak = 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches;
