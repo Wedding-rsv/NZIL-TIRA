@@ -218,3 +218,16 @@ section.flora:not(.hero){padding-top:104px}
 #statusUcapan.galat{color:#f7b8b8}
 .tombol[disabled]{opacity:.6;cursor:wait;transform:none}
 #daftar li.kosong{background:none;text-align:center;font-size:.82rem;opacity:.8}
+
+/* ---------- kredit pembuat ---------- */
+.wadah{padding-bottom:0}
+.kredit{background:var(--kopi-tua);color:#f3e9e4;padding:34px 24px 104px;font-size:.8rem}
+.kredit-judul{font-size:.9rem}
+.kredit-judul strong{font-weight:600;color:var(--pasir)}
+.kredit-teks{margin-top:4px;opacity:.85}
+.kredit-tombol{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.kredit-tombol a{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.8rem;transition:transform .2s,background .2s}
+.kredit-tombol a:hover{transform:translateY(-2px)}
+.kredit-tombol svg{width:18px;height:18px}
+.kredit-wa{background:var(--pasir);color:#3b2a30}
+.kredit-ig{border:1px solid var(--pasir);color:#f3e9e4}
