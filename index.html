@@ -172,7 +172,7 @@
     </div>
     <div class="kartu-bank alamat">
       <b class="bank">Kirim Kado</b>
-      <span class="pemilik">Penerima: Tira Mutiara <br>Kp. Andihiang Lebak RT 004 RW 001<br>Desa Baros, Kec. Warunggunung<br>Kab. Lebak, Banten</span>
+      <span class="pemilik">Penerima: Tira Mutiara <br>0812-3123-123<br>Kp. Andihiang Lebak RT 004 RW 001<br>Desa Baros, Kec. Warunggunung<br>Kab. Lebak, Banten</span>
     </div>
   </div>
 </section>
@@ -186,6 +186,7 @@
     <div class="absen"><b id="nTidak">0</b>Tidak hadir</div>
   </div>
   <form id="formUcapan" autocomplete="off">
+    <input class="jebak" id="jebak" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input id="nama" name="nama" placeholder="Nama" maxlength="40" required>
     <textarea id="ucapanIsi" name="ucapan" rows="4" placeholder="Ucapan dan doa" maxlength="300" required></textarea>
     <select id="kehadiran" required>
@@ -194,6 +195,7 @@
       <option value="tidak">Tidak hadir</option>
     </select>
     <button class="tombol pasir" type="submit">Kirim</button>
+    <p id="statusUcapan" role="status" aria-live="polite"></p>
   </form>
   <ul id="daftar"></ul>
 </section>
